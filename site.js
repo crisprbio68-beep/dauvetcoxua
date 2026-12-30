@@ -1,0 +1,28 @@
+{
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),vn=(x,d)=>x.toFixed(d).replace('.',',');
+const bar=(l,w,v,c='')=>`<div class="bar"><div>${l}</div><div class="trk"><i class="${c}" style="width:${w}%"></i><span>${v}</span></div></div>`;
+if(innerWidth<=860)$$('.toc').forEach(t=>t.open=false);
+// Trang chủ: lọc chủ đề
+$('.filters')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+$$('.filters button').forEach(x=>x.setAttribute('aria-pressed',x==b));const t=b.textContent;
+$$('.list li').forEach(l=>l.hidden=t!='Tất cả'&&!l.dataset.tags.split('|').includes(t))});
+if($('#stars')){let r=7;const rnd=()=>(r=r*16807%2147483647)/2147483647;
+$('#stars').innerHTML=Array.from({length:150},()=>`<circle cx="${rnd()*1200|0}" cy="${rnd()*430|0}" r="${(.5+rnd()**4*2).toFixed(1)}" opacity="${(.35+rnd()*.65).toFixed(2)}"/>`).join('')}
+// Nhật ký 1
+$$('.ages').forEach(e=>e.innerHTML=[['Jeanne Calment, đã xác thực',122],['Lý Thanh Vân, theo lời tự kể',197,'un'],['Lý Thanh Vân, theo hồ sơ 1827',256,'un']].map(([l,a,c])=>bar(l,a/256*80,a,c)).join(''));
+if($('#rate'))$('#rate').innerHTML=[['110–111 tuổi',219,610],['111–112',109,372],['112–113',63,257],['113–114',27,190],['114–115',16,222],['115–120',5,188],['120–130',0,84]].map(([l,a,b])=>bar(l,a/b*150,`${vn(a/b*100,1)}% (${a}/${b})`)).join('');
+if($('#age')){const sup=n=>String(n).replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+const big=x=>{if(x<1e6)return Math.round(x).toLocaleString('vi-VN');if(x<1e9)return vn(x/1e6,1)+' triệu';if(x<1e12)return vn(x/1e9,1)+' tỷ';let e=Math.floor(Math.log10(x)),m=(x/10**e).toFixed(1);if(m=='10.0'){m='1.0';e++}return m.replace('.',',')+' × 10'+sup(e)};
+const calc=()=>{const n=+$('#age').value,s=+$('#sur').value;$('#ageo').textContent=n;$('#suro').textContent=s+'%';
+$('#res').innerHTML=`Khoảng ${big((s/100)**-(n-110))} người<small>Để so sánh: Young và cs. ước tính năm 2010 cả thế giới có chừng 250–300 người đang sống ở tuổi 110 trở lên.</small>`};
+$('#age').addEventListener('input',calc);$('#sur').addEventListener('input',calc);calc()}
+// Nhật ký 2
+const pos=x=>Math.log(x/.5)/Math.log(4)*100;
+const forest=rows=>rows.map(([l,h,a,b])=>`<div class="fr"><div>${l}</div><div class="ax"><u style="left:50%"></u><i style="left:${pos(a)}%;width:${pos(b)-pos(a)}%"></i><b style="left:${pos(h)}%"></b></div><div class="v">${vn(h,2)} (${vn(a,2)}–${vn(b,2)})</div></div>`).join('')+'<div class="fscale"><span>← Ít tử vong hơn</span><span>1,0</span><span>Nhiều tử vong hơn →</span></div>';
+const tc=[['Thượng Hải, thái cực quyền',.8,.72,.89],['Singapore, thái cực quyền',.89,.72,1.09],['Quảng Châu, thái cực quyền và khí công',.93,.51,1.72]];
+$$('.f1').forEach(e=>e.innerHTML=forest(tc));
+$$('.f2').forEach(e=>e.innerHTML=forest([...tc,['Thượng Hải, đi bộ',.77,.69,.86],['Thượng Hải, chạy bộ',.73,.59,.9]]));
+if($('#crude'))$('#crude').innerHTML=[['Không tập',1306,39630],['Thái cực quyền',602,9726],['Đi bộ',548,10030],['Chạy bộ',99,3214]].map(([l,a,b])=>bar(l,a/b*800,`${vn(a/b*100,1)}% (${a.toLocaleString('vi-VN')} ca)`)).join('');
+if($('#hid')){const c=()=>{const x=$('#hid').value/10,v=.8*x*x/(2*x-1);$('#hido').textContent=vn(x,1)+' lần';
+$('#hres').innerHTML=`${vn(v,2)}<small>${x==1?'Không có yếu tố ẩn: giữ nguyên kết quả của nghiên cứu.':v<.995?'Vẫn còn dưới 1,0: mối liên hệ yếu đi nhưng chưa mất.':'Đã chạm hoặc vượt 1,0: yếu tố ẩn này đủ để xóa mối liên hệ.'}</small>`};$('#hid').addEventListener('input',c);c()}
+}
