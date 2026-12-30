@@ -37,6 +37,15 @@ const co=ds.filter(v=>u.includes(v[0])).map(v=>v[1]),kh=ds.filter(v=>!u.includes
 $('#tuoi').innerHTML=veVua(ds,u);
 $('#tuoir').innerHTML=`${vn(m,1)} so với ${vn(tb(kh),1)} tuổi<small>Chọn ngẫu nhiên ${co.length} trong ${ds.length} người: ${n}/${al.length} cách (${Math.round(n/al.length*100)}%) cho nhóm trẻ bằng hoặc trẻ hơn nhóm uống thuốc.</small>`};
 $('#dan').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const bs=[...$$('#dan button')];bs.forEach(x=>x.setAttribute('aria-pressed',x==b));ve(bs.indexOf(b))});ve(0)}
+// Nhật ký 4
+const lan=[['3 lần',31],['10 lần',21],['30 lần',22],['100 lần',2],['300 lần',8],['1.000 lần',9],['Khác',5]];
+const veLan=a=>a.map(([t,n])=>bar(t,n/31*80,n)).join('');
+$$('.lan0').forEach(e=>e.innerHTML=veLan(lan.slice(0,6)));
+if($('#lan'))$('#lan').innerHTML=veLan(lan);
+if($('#moc')){const x=y=>(600-y)/5;
+$('#moc').innerHTML='<div class="forest">'+[['Ngọc khắc chữ về luyện thở',550,300,'giữa tk 6 – đầu tk 3 TCN'],['Dẫn Thư, mộ 247 Trương Gia Sơn',186,156,'186–156 TCN'],['Đạo Dẫn Đồ, mộ 3 Mã Vương Đôi',168,0,'168 TCN']].map(([l,a,b,v])=>`<div class="fr"><div>${l}</div><div class="ax">${b?`<i style="left:${x(a)}%;width:${x(b)-x(a)}%;height:12px;top:7px"></i>`:`<b style="left:${x(a)}%"></b>`}</div><div class="v">${v}</div></div>`).join('')+'<div class="fscale"><span>600 TCN</span><span>350 TCN</span><span>100 TCN</span></div></div>'}
+if($('#nhip')){const c=()=>{const n=+$('#nhip').value,p=Math.round(4000/n),h=Math.floor(p/60);$('#nhipo').textContent=n+' lần mỗi phút';
+$('#nhipr').innerHTML=`${h?h+' giờ ':''}${p%60} phút mỗi ngày<small>4.000 lần một ngày, và 40.000 lần sau mười ngày.</small>`};$('#nhip').addEventListener('input',c);c()}
 }
 
 // Tổng lượt xem từ GoatCounter; ô này ẩn nếu không tải được
