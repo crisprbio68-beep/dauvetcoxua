@@ -25,6 +25,18 @@ $$('.f2').forEach(e=>e.innerHTML=forest([...tc,['Thượng Hải, đi bộ',.77,
 if($('#crude'))$('#crude').innerHTML=[['Không tập',1306,39630],['Thái cực quyền',602,9726],['Đi bộ',548,10030],['Chạy bộ',99,3214]].map(([l,a,b])=>bar(l,a/b*800,`${vn(a/b*100,1)}% (${a.toLocaleString('vi-VN')} ca)`)).join('');
 if($('#hid')){const c=()=>{const x=$('#hid').value/10,v=.8*x*x/(2*x-1);$('#hido').textContent=vn(x,1)+' lần';
 $('#hres').innerHTML=`${vn(v,2)}<small>${x==1?'Không có yếu tố ẩn: giữ nguyên kết quả của nghiên cứu.':v<.995?'Vẫn còn dưới 1,0: mối liên hệ yếu đi nhưng chưa mất.':'Đã chạm hoặc vượt 1,0: yếu tố ẩn này đủ để xóa mối liên hệ.'}</small>`};$('#hid').addEventListener('input',c);c()}
+// Nhật ký 3
+const vua=[['Thuận Tông',46],['Hiến Tông',43],['Mục Tông',30],['Văn Tông',33],['Vũ Tông',33],['Tuyên Tông',50],['Ý Tông',41],['Hy Tông',27]];
+const veVua=(ds,uong)=>ds.map(([t,a])=>bar(t,a/50*80,a,uong.includes(t)?'un':'')).join('');
+const U=['Hiến Tông','Mục Tông','Vũ Tông'];
+$$('.tuoi0').forEach(e=>e.innerHTML=veVua(vua.slice(1,6),U));
+if($('#tuoi')){const tb=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const chon=(a,k)=>k?a.flatMap((x,i)=>chon(a.slice(i+1),k-1).map(c=>[x,...c])):[[]];
+const ve=i=>{const ds=i==2?vua.filter(v=>v[0]!='Hiến Tông'):vua,u=i==1?[...U,'Tuyên Tông']:U;
+const co=ds.filter(v=>u.includes(v[0])).map(v=>v[1]),kh=ds.filter(v=>!u.includes(v[0])).map(v=>v[1]),m=tb(co),al=chon(ds.map(v=>v[1]),co.length),n=al.filter(c=>tb(c)<=m+1e-9).length;
+$('#tuoi').innerHTML=veVua(ds,u);
+$('#tuoir').innerHTML=`${vn(m,1)} so với ${vn(tb(kh),1)} tuổi<small>Chọn ngẫu nhiên ${co.length} trong ${ds.length} người: ${n}/${al.length} cách (${Math.round(n/al.length*100)}%) cho nhóm trẻ bằng hoặc trẻ hơn nhóm uống thuốc.</small>`};
+$('#dan').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const bs=[...$$('#dan button')];bs.forEach(x=>x.setAttribute('aria-pressed',x==b));ve(bs.indexOf(b))});ve(0)}
 }
 
 // Tổng lượt xem từ GoatCounter; ô này ẩn nếu không tải được
