@@ -26,3 +26,6 @@ if($('#crude'))$('#crude').innerHTML=[['Không tập',1306,39630],['Thái cực 
 if($('#hid')){const c=()=>{const x=$('#hid').value/10,v=.8*x*x/(2*x-1);$('#hido').textContent=vn(x,1)+' lần';
 $('#hres').innerHTML=`${vn(v,2)}<small>${x==1?'Không có yếu tố ẩn: giữ nguyên kết quả của nghiên cứu.':v<.995?'Vẫn còn dưới 1,0: mối liên hệ yếu đi nhưng chưa mất.':'Đã chạm hoặc vượt 1,0: yếu tố ẩn này đủ để xóa mối liên hệ.'}</small>`};$('#hid').addEventListener('input',c);c()}
 }
+
+// Tổng lượt xem từ GoatCounter; ô này ẩn nếu không tải được
+{const b=document.getElementById('luot-xem');if(b&&location.hostname.endsWith('github.io'))fetch('https://dauvetcoxua.goatcounter.com/counter/TOTAL.json').then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.count)return;b.querySelector('dd').textContent=d.count.replace(/[^0-9]/g,'').replace(/\B(?=(\d{3})+$)/g,'.');b.hidden=false}).catch(()=>{})}

@@ -101,3 +101,4 @@ pre{overflow-x:auto;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;backgro
 .stats dt{font-size:14px}
 
 .cmts{list-style:none;padding:0;margin:0 0 24px}.cmts li{padding:16px 0;border-top:1px solid currentColor;border-color:rgba(255,255,255,.14)}.cmts p{margin:6px 0 0;overflow-wrap:anywhere;white-space:pre-line}.cmtnote{font-size:.88em;opacity:.8}
+.stats [hidden]{display:none}
