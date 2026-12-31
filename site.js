@@ -46,6 +46,14 @@ if($('#moc')){const x=y=>(600-y)/5;
 $('#moc').innerHTML='<div class="forest">'+[['Ngọc khắc chữ về luyện thở',550,300,'giữa tk 6 – đầu tk 3 TCN'],['Dẫn Thư, mộ 247 Trương Gia Sơn',186,156,'186–156 TCN'],['Đạo Dẫn Đồ, mộ 3 Mã Vương Đôi',168,0,'168 TCN']].map(([l,a,b,v])=>`<div class="fr"><div>${l}</div><div class="ax">${b?`<i style="left:${x(a)}%;width:${x(b)-x(a)}%;height:12px;top:7px"></i>`:`<b style="left:${x(a)}%"></b>`}</div><div class="v">${v}</div></div>`).join('')+'<div class="fscale"><span>600 TCN</span><span>350 TCN</span><span>100 TCN</span></div></div>'}
 if($('#nhip')){const c=()=>{const n=+$('#nhip').value,p=Math.round(4000/n),h=Math.floor(p/60);$('#nhipo').textContent=n+' lần mỗi phút';
 $('#nhipr').innerHTML=`${h?h+' giờ ':''}${p%60} phút mỗi ngày<small>4.000 lần một ngày, và 40.000 lần sau mười ngày.</small>`};$('#nhip').addEventListener('input',c);c()}
+// Nhật ký 5
+$$('.wow0,#wow').forEach(e=>e.innerHTML=[['6',6],['E',14],['Q',26],['U',30],['J',19],['5',5]].map(([l,v],i)=>bar(`${l} <small>(giây ${i*12}–${i*12+12})</small>`,v/30*80,v)).join(''));
+if($('#gio'))$('#gio').innerHTML=[['Big Ear, 1977–1984',3.6,'3,6 giờ'],['META',8,'8 giờ'],['Hobart',84,'84 giờ'],['Dàn kính Allen',100,'hơn 100 giờ'],['Cần nghe thêm',1488,'1.488 giờ (62 ngày)','un']].map(([l,h,v,c])=>bar(l,h/1488*(innerWidth<600?42:70),v,c)).join('');
+if($('#nhat')){const N=[[.25,'6 giờ'],[.5,'12 giờ'],[1,'1 ngày'],[2,'2 ngày'],[5,'5 ngày'],[8,'8 ngày'],[12,'12 ngày'],[20,'20 ngày'],[30,'30 ngày'],[60,'60 ngày'],[100,'100 ngày'],[365,'1 năm']];
+const f=x=>x<1e-4?'dưới 0,01%':x<.1?vn(x*100,2)+'%':vn(x*100,0)+'%';
+const c=()=>{const [d,t]=N[+$('#nhat').value],m=.15/d,g=m*Math.exp(-m),s=Math.exp(-8/d);$('#nhato').textContent=t;$('#nhat').setAttribute('aria-valuetext',t);
+$('#nhatb').innerHTML=bar('Big Ear gặp đúng một lần',g*80,f(g))+bar('192 giờ sau đó im lặng',s*80,f(s));
+$('#nhatr').innerHTML=`${f(g*s)}<small>là khả năng cả hai điều cùng xảy ra. Nếu nghe thêm 62 ngày mà nguồn vẫn phát như vậy, khả năng gặp lại ít nhất một lần là ${1-Math.exp(-62/d)>.995?'trên 99%':f(1-Math.exp(-62/d))}.</small>`};$('#nhat').addEventListener('input',c);c()}
 }
 
 // Tổng lượt xem từ GoatCounter; ô này ẩn nếu không tải được
