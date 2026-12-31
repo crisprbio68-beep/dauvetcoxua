@@ -54,6 +54,14 @@ const f=x=>x<1e-4?'dưới 0,01%':x<.1?vn(x*100,2)+'%':vn(x*100,0)+'%';
 const c=()=>{const [d,t]=N[+$('#nhat').value],m=.15/d,g=m*Math.exp(-m),s=Math.exp(-8/d);$('#nhato').textContent=t;$('#nhat').setAttribute('aria-valuetext',t);
 $('#nhatb').innerHTML=bar('Big Ear gặp đúng một lần',g*80,f(g))+bar('192 giờ sau đó im lặng',s*80,f(s));
 $('#nhatr').innerHTML=`${f(g*s)}<small>là khả năng cả hai điều cùng xảy ra. Nếu nghe thêm 62 ngày mà nguồn vẫn phát như vậy, khả năng gặp lại ít nhất một lần là ${1-Math.exp(-62/d)>.995?'trên 99%':f(1-Math.exp(-62/d))}.</small>`};$('#nhat').addEventListener('input',c);c()}
+// Nhật ký 6
+$$('.chuky0,#chuky').forEach(e=>e.innerHTML=[['3 năm, 37 tháng',3,37],['8 năm, 99 tháng',8,99],['11 năm, 136 tháng',11,136],['19 năm, 235 tháng',19,235]].map(([l,n,t])=>{const d=Math.abs(t*29.530589-n*365.24219)/n*100;return bar(l,d/100*70,d<1?vn(d,1)+' ngày (11 giờ)':vn(d,1)+' ngày',n==19?'':'un')}).join(''));
+if($('#banh')){const G=[[0,64,0,1],[102,38,1,-64/38],[102,48,1,-64/38],[174,24,2,64/38*2],[174,127,2,64/38*2],[333,32,3,-254/19]];
+const rang=(n)=>{let d='';for(let i=0;i<n;i++){const a=i/n*2*Math.PI,b=(i+.5)/n*2*Math.PI;d+=(i?'L':'M')+((n+1.4)*Math.cos(a)).toFixed(2)+' '+((n+1.4)*Math.sin(a)).toFixed(2)+'L'+((n-1.4)*Math.cos(b)).toFixed(2)+' '+((n-1.4)*Math.sin(b)).toFixed(2)}return d+'Z'};
+const M=['#a5d6b0','#f2b6d6','#a9c6f0','#ff8d78'];
+$('#banh').innerHTML='<svg viewBox="-70 -132 440 264" role="img" aria-label="Ba cặp bánh răng: 64 với 38, 48 với 24, 127 với 32" style="width:100%;height:auto;display:block">'+[4,2,0,1,3,5].map(i=>{const [x,n,m]=G[i];return `<g transform="translate(${x} 0)"><g class="q" data-i="${i}"><path d="${rang(n)}" fill="${M[m]}" fill-opacity=".14" stroke="${M[m]}" stroke-width="1"/><path d="M0 0H${n-4}" stroke="${M[m]}" stroke-width="2"/></g></g>`}).join('')+[[0,-40,64],[102,-18,38],[102,64,48],[174,17,24],[174,-100,127],[333,18,32]].map(([x,y,n])=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="15" font-weight="700" fill="#f1ecf2">${n}</text>`).join('')+'</svg>';
+const c=()=>{const y=+$('#quay').value;$('#quayo').textContent=vn(y,2)+' năm';$$('#banh .q').forEach(g=>g.setAttribute('transform',`rotate(${(G[g.dataset.i][3]*y*360)%360})`));
+$('#quayr').innerHTML=`Mặt Trăng đi ${vn(y*254/19,1)} vòng<small>Trừ đi ${vn(y,2)} vòng của Mặt Trời, còn ${vn(y*235/19,1)} tháng âm lịch.${y==19?' Cả hai kim cùng về đúng vạch cũ: hết một chu kỳ.':''}</small>`};$('#quay').addEventListener('input',c);c()}
 }
 
 // Tổng lượt xem từ GoatCounter; ô này ẩn nếu không tải được
