@@ -62,6 +62,17 @@ const M=['#a5d6b0','#f2b6d6','#a9c6f0','#ff8d78'];
 $('#banh').innerHTML='<svg viewBox="-70 -132 440 264" role="img" aria-label="Ba cặp bánh răng: 64 với 38, 48 với 24, 127 với 32" style="width:100%;height:auto;display:block">'+[4,2,0,1,3,5].map(i=>{const [x,n,m]=G[i];return `<g transform="translate(${x} 0)"><g class="q" data-i="${i}"><path d="${rang(n)}" fill="${M[m]}" fill-opacity=".14" stroke="${M[m]}" stroke-width="1"/><path d="M0 0H${n-4}" stroke="${M[m]}" stroke-width="2"/></g></g>`}).join('')+[[0,-40,64],[102,-18,38],[102,64,48],[174,17,24],[174,-100,127],[333,18,32]].map(([x,y,n])=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="15" font-weight="700" fill="#f1ecf2">${n}</text>`).join('')+'</svg>';
 const c=()=>{const y=+$('#quay').value;$('#quayo').textContent=vn(y,2)+' năm';$$('#banh .q').forEach(g=>g.setAttribute('transform',`rotate(${(G[g.dataset.i][3]*y*360)%360})`));
 $('#quayr').innerHTML=`Mặt Trăng đi ${vn(y*254/19,1)} vòng<small>Trừ đi ${vn(y,2)} vòng của Mặt Trời, còn ${vn(y*235/19,1)} tháng âm lịch.${y==19?' Cả hai kim cùng về đúng vạch cũ: hết một chu kỳ.':''}</small>`};$('#quay').addEventListener('input',c);c()}
+// Nhật ký 7
+$$('.doan0').forEach(e=>e.innerHTML=[['Đạo Xu, thế kỷ 12',6],['Sự Lâm Quảng Ký, thế kỷ 13–14',6],['Thân Báo, 1915',8]].map(([l,n])=>bar(l,n*10,n+' trên 8')).join(''));
+if($('#dt')){const D=['Hai tay nâng trời','Giương cung bắn chim điêu','Nâng một tay','Ngoái nhìn phía sau','Lắc đầu vẫy đuôi','Nhón gót rồi hạ xuống','Nắm tay trừng mắt','Hai tay nắm chân'];
+const B=[['Ngửa lòng bàn tay nâng lên, trị tam tiêu','Trái gan phải phổi, như bắn chim điêu','Đông tây nâng riêng, yên tỳ vị','Quay lại mà nhìn, chữa mệt mỏi tổn thương','Vẫy đuôi, trừ bệnh ở tim','','','Hai tay nắm chân, trị lưng eo'],
+['Ngửa đầu nâng lên, thuận tam tiêu','Trái gan phải phổi, như bắn chim điêu','Đông tỳ nâng riêng, kiêm tây vị','Năm mệt ngoái nhìn, bảy tổn thương điều hòa','Cá vẫy đuôi, thông khí tim','','','Hai tay nắm chân, vững ở eo'],
+['Nâng lên một lượt, điều lý tam tiêu','Trái gan phải phổi, như bắn chim điêu','~Nâng một tay, nhưng nói về gan và thận','Năm mệt ngoái nhìn, bảy tổn thương điều hòa','Cá bơi vẫy đuôi, thông tim','','','Tay nắm hai chân, chỉnh ở eo'],
+['Đan tay nâng lên khoảng không','','','~Lắc nhẹ cổ, nhìn trái nhìn phải','','','','Cúi đầu nắm chân nhiều lần']];
+const ve=i=>{const b=B[i],g=b.filter(x=>x[0]=='~').length,c=b.filter(x=>x).length-g;
+$('#dt').innerHTML='<ul class="time">'+D.map((t,k)=>{const x=b[k];return `<li><b>${!x?'○':x[0]=='~'?'△':'●'} ${k+1}</b><span><b style="color:inherit">${t}</b><br>${x?x.replace('~',''):'Không thấy'}</span></li>`}).join('')+'</ul>';
+$('#dtr').innerHTML=`${c+(i==2?g:0)} trên 8 động tác<small>${['Có thêm thế "chầu trời" và nuốt nước bọt, bản 1915 không còn.','Có thêm thế "chầu trời" và nuốt nước bọt, bản 1915 không còn.','Tính cả động tác thứ ba: cùng cách làm, khác nội tạng được nhắc tới.','Chưa tính một động tác gần giống. Phần lớn bài này là gõ răng, xoa lưng và khuấy lưỡi.'][i]}</small>`};
+$('#ban').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=[...$$('#ban button')];s.forEach(x=>x.setAttribute('aria-pressed',x==b));ve(s.indexOf(b))});ve(0)}
 }
 
 // Tổng lượt xem từ GoatCounter; ô này ẩn nếu không tải được
