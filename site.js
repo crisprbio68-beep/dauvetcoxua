@@ -73,6 +73,15 @@ const ve=i=>{const b=B[i],g=b.filter(x=>x[0]=='~').length,c=b.filter(x=>x).lengt
 $('#dt').innerHTML='<ul class="time">'+D.map((t,k)=>{const x=b[k];return `<li><b>${!x?'○':x[0]=='~'?'△':'●'} ${k+1}</b><span><b style="color:inherit">${t}</b><br>${x?x.replace('~',''):'Không thấy'}</span></li>`}).join('')+'</ul>';
 $('#dtr').innerHTML=`${c+(i==2?g:0)} trên 8 động tác<small>${['Có thêm thế "chầu trời" và nuốt nước bọt, bản 1915 không còn.','Có thêm thế "chầu trời" và nuốt nước bọt, bản 1915 không còn.','Tính cả động tác thứ ba: cùng cách làm, khác nội tạng được nhắc tới.','Chưa tính một động tác gần giống. Phần lớn bài này là gõ răng, xoa lưng và khuấy lưỡi.'][i]}</small>`};
 $('#ban').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=[...$$('#ban button')];s.forEach(x=>x.setAttribute('aria-pressed',x==b));ve(s.indexOf(b))});ve(0)}
+// Nhật ký 8
+$$('.xu0').forEach(e=>e.innerHTML=[['Tới tuổi 110',1119,'1.119 người'],['Tới 113',132,'khoảng 132'],['Tới 116',15.5,'khoảng 15'],['Tới 119',1.8,'khoảng 2']].map(([l,n,v])=>bar(l,n/1119*(innerWidth<600?45:62),v)).join(''));
+if($('#so110')){const N=[500,1119,2000,5000,10000,20000,50000,100000];
+const tinh=()=>{const n=N[+$('#so110').value],s=$('#qua').value/100,p=t=>(1-Math.pow(1-Math.pow(s,t-110),n))*100;
+const f=x=>x>=99.5?'hơn 99%':x<.1?'dưới 0,1%':vn(x,x<10?1:0)+'%';
+$('#so110o').textContent=n.toLocaleString('vi-VN');$('#quao').textContent=$('#qua').value+'%';
+$('#kl').innerHTML=[['Vượt 122 tuổi 164 ngày',122+164/365.25],['Vượt 125 tuổi',125],['Vượt 130 tuổi',130]].map(([l,t])=>bar(l,p(t)*(innerWidth<600?.5:.75),f(p(t)))).join('');
+$('#klr').innerHTML=`Kỷ lục thường gặp: ${vn(110+Math.log(1-Math.pow(.5,1/n))/Math.log(s),1)} tuổi<small>Ba thanh là khả năng có ít nhất một người vượt mỗi mốc.</small>`};
+$('#so110').addEventListener('input',tinh);$('#qua').addEventListener('input',tinh);tinh()}
 }
 
 // Tổng lượt xem từ GoatCounter; ô này ẩn nếu không tải được
